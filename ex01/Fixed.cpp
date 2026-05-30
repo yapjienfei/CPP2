@@ -38,7 +38,7 @@ void Fixed::setRawBits(int const raw)
 Fixed::Fixed(const int value)
 {
     std::cout << "Int constructor called" << std::endl;
-    _raw = value << _fractionalBits;
+    _raw = value * (1 << _fractionalBits);
 }
 
 Fixed::Fixed(const float value)
@@ -54,7 +54,7 @@ float Fixed::toFloat() const
 
 int Fixed::toInt() const
 {
-    return _raw >> _fractionalBits;
+    return _raw / (1 << _fractionalBits);
 }
 
 std::ostream& operator<<(std::ostream& os, const Fixed& fixed)
